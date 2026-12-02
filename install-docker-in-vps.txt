@@ -1,0 +1,30 @@
+1. Cập nhật danh sách gói và cài gói phụ thuộc:bash
+sudo apt update
+sudo apt install -y ca-certificates curl gnupg
+
+2. Thêm khóa GPG chính thức của Docker:bash
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://docker.com | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+3. Thêm kho lưu trữ (repository) của Docker vào APT:bash
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://docker.com \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+4. Cài đặt Docker Engine, CLI và Compose:bash
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+5. Kiểm tra trạng thái và chạy thử container:bash
+sudo systemctl status docker
+sudo docker run hello-world
+
+sudo adduser deployer
+sudo usermod -aG sudo deployer
+sudo usermod -aG docker deployer
+
+Thêm user hiện tại vào nhóm docker để gõ lệnh trực tiếp:
+sudo usermod -aG docker $USER
+newgrp docker
